@@ -1,0 +1,31 @@
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Backend
+/backend/vendor/
+/backend/.phpunit.cache/
+/backend/.phpunit.result.cache
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# Storage (si mantengono solo le cartelle con .gitkeep)
+/storage/*.sqlite
+/storage/*.sqlite-journal
+/storage/*.sqlite-wal
+/storage/*.sqlite-shm
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/benchmarks/*
+!/storage/benchmarks/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.log

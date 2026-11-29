@@ -1,0 +1,45 @@
+{
+    "name": "andy023/receipt-lens",
+    "description": "Estrazione di dati strutturati da ricevute e scontrini tramite modello vision locale (Ollama)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "ext-pdo": "*",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7",
+        "php-di/php-di": "^7.0",
+        "guzzlehttp/guzzle": "^7.9",
+        "vlucas/phpdotenv": "^5.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "suggest": {
+        "ext-pdo_sqlite": "Necessaria per lo storage SQLite",
+        "ext-gd": "Preprocessing immagini",
+        "ext-imagick": "Preprocessing immagini (alternativa a GD, supporto PDF)"
+    },
+    "autoload": {
+        "psr-4": {
+            "ReceiptLens\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ReceiptLens\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "serve": "php -S localhost:8080 -t public"
+    }
+}
