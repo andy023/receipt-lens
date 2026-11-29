@@ -2,15 +2,12 @@
 
 declare(strict_types=1);
 
-use Dotenv\Dotenv;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Slim\Factory\AppFactory;
 
-require __DIR__ . '/../vendor/autoload.php';
-
-$projectRoot = dirname(__DIR__, 2);
-Dotenv::createImmutable($projectRoot)->safeLoad();
+/** @var \ReceiptLens\Config\Settings $settings */
+$settings = require __DIR__ . '/../bootstrap.php';
 
 $app = AppFactory::create();
 $app->addBodyParsingMiddleware();

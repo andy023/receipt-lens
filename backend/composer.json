@@ -5,21 +5,23 @@
     "license": "proprietary",
     "require": {
         "php": "^8.3",
+        "ext-fileinfo": "*",
+        "ext-gd": "*",
         "ext-json": "*",
         "ext-pdo": "*",
-        "slim/slim": "^4.14",
-        "slim/psr7": "^1.7",
-        "php-di/php-di": "^7.0",
+        "ext-pdo_sqlite": "*",
         "guzzlehttp/guzzle": "^7.9",
+        "php-di/php-di": "^7.0",
+        "slim/psr7": "^1.7",
+        "slim/slim": "^4.14",
         "vlucas/phpdotenv": "^5.6"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5"
     },
     "suggest": {
-        "ext-pdo_sqlite": "Necessaria per lo storage SQLite",
-        "ext-gd": "Preprocessing immagini",
-        "ext-imagick": "Preprocessing immagini (alternativa a GD, supporto PDF)"
+        "ext-imagick": "Preprocessing immagini e PDF (alternativa a GD)",
+        "ext-exif": "Correzione orientamento EXIF con GD"
     },
     "autoload": {
         "psr-4": {
@@ -40,6 +42,7 @@
     },
     "scripts": {
         "test": "phpunit",
-        "serve": "php -S localhost:8080 -t public"
+        "serve": "php -S localhost:8080 -t public",
+        "extract": "php bin/extract"
     }
 }

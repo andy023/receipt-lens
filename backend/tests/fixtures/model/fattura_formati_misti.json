@@ -1,0 +1,21 @@
+{
+  "vendor_name": "Ferramenta Esempio S.r.l.",
+  "vendor_vat_number": "P.IVA 09876543210",
+  "vendor_tax_code": "rssmra80a01h501u",
+  "vendor_address": "Corso Italia   25,\n20100 Milano",
+  "document_type": "Fattura",
+  "document_number": "12/2024",
+  "receipt_date": "2024-12-31",
+  "receipt_time": "17:45:12",
+  "currency": "€",
+  "subtotal": "1.234,56",
+  "total": "€ 1,506.16",
+  "vat_lines": [
+    {"rate": "22", "taxable_amount": "1234.56", "vat_amount": "271,60"}
+  ],
+  "payment_method": "carta",
+  "line_items": [
+    {"description": "Trapano", "quantity": "1", "unit_price": "1.000", "amount": "1.000,00"},
+    {"description": "Punte", "quantity": "3", "unit_price": 78.19, "amount": "234.56"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "model": "qwen3-vl:8b",
+    "created_at": "2026-11-29T12:00:00Z",
+    "message": {
+        "role": "assistant",
+        "content": "{\n  \"vendor_name\": \"BAR PASTICCERIA ESEMPIO SNC\",\n  \"vendor_vat_number\": \"IT 01234567890\",\n  \"vendor_tax_code\": \"01234567890\",\n  \"vendor_address\": \"Via Roma 1, 00100 Roma (RM)\",\n  \"document_type\": \"documento_commerciale\",\n  \"document_number\": \"0012-0345\",\n  \"receipt_date\": \"05/03/2024\",\n  \"receipt_time\": \"8.07\",\n  \"currency\": \"EUR\",\n  \"subtotal\": null,\n  \"total\": \"18.50\",\n  \"vat_lines\": [\n    {\"rate\": \"10%\", \"taxable_amount\": \"12.27\", \"vat_amount\": \"1.23\"},\n    {\"rate\": \"22,00\", \"taxable_amount\": \"4.10\", \"vat_amount\": \"0.90\"}\n  ],\n  \"payment_method\": \"contanti\",\n  \"line_items\": [\n    {\"description\": \"CAPPUCCINO\", \"quantity\": \"2\", \"unit_price\": \"1.50\", \"amount\": \"3.00\"},\n    {\"description\": \"CORNETTO\", \"quantity\": null, \"unit_price\": null, \"amount\": \"1.40\"},\n    {\"description\": \"TORTA MIMOSA\", \"quantity\": \"0,350\", \"unit_price\": \"28,00\", \"amount\": \"9,80\"},\n    {\"description\": \"ACQUA MINERALE\", \"quantity\": \"1\", \"unit_price\": \"5.00\", \"amount\": \"5.00\"},\n    {\"description\": \"SCONTO\", \"quantity\": null, \"unit_price\": null, \"amount\": \"-0.70\"}\n  ]\n}\n"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 5123456789,
+    "prompt_eval_count": 1850,
+    "eval_count": 412
+}

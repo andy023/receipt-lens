@@ -1,0 +1,25 @@
+{
+  "vendor_name": "BAR PASTICCERIA ESEMPIO SNC",
+  "vendor_vat_number": "IT 01234567890",
+  "vendor_tax_code": "01234567890",
+  "vendor_address": "Via Roma 1, 00100 Roma (RM)",
+  "document_type": "documento_commerciale",
+  "document_number": "0012-0345",
+  "receipt_date": "05/03/2024",
+  "receipt_time": "8.07",
+  "currency": "EUR",
+  "subtotal": null,
+  "total": "18.50",
+  "vat_lines": [
+    {"rate": "10%", "taxable_amount": "12.27", "vat_amount": "1.23"},
+    {"rate": "22,00", "taxable_amount": "4.10", "vat_amount": "0.90"}
+  ],
+  "payment_method": "contanti",
+  "line_items": [
+    {"description": "CAPPUCCINO", "quantity": "2", "unit_price": "1.50", "amount": "3.00"},
+    {"description": "CORNETTO", "quantity": null, "unit_price": null, "amount": "1.40"},
+    {"description": "TORTA MIMOSA", "quantity": "0,350", "unit_price": "28,00", "amount": "9,80"},
+    {"description": "ACQUA MINERALE", "quantity": "1", "unit_price": "5.00", "amount": "5.00"},
+    {"description": "SCONTO", "quantity": null, "unit_price": null, "amount": "-0.70"}
+  ]
+}

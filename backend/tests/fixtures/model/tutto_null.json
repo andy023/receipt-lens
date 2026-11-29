@@ -1,0 +1,6 @@
+{
+  "vendor_name": null, "vendor_vat_number": null, "vendor_tax_code": null, "vendor_address": null,
+  "document_type": null, "document_number": null, "receipt_date": null, "receipt_time": null,
+  "currency": null, "subtotal": null, "total": null, "vat_lines": null,
+  "payment_method": null, "line_items": null
+}

@@ -45,5 +45,7 @@ di dati strutturati da ricevute e scontrini, usando un modello vision locale tra
 
 ## COMANDI UTILI
 - Backend: `cd backend && composer install`, test: `composer test` (PHPUnit)
+- Estrazione da CLI: `backend/bin/extract [--raw] <file>` (JSON su stdout, warning/tempi/risposta grezza su stderr)
+- Prompt di sistema: `backend/resources/prompts/extraction.md` (modificabile senza toccare il codice)
 - Server di sviluppo backend: `cd backend && composer serve` (php -S su `public/`)
 - Frontend: `cd frontend && npm install && npm run dev` (richiede Node >= 18; in questa macchina via nvm)

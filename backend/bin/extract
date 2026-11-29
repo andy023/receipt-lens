@@ -1,0 +1,89 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use ReceiptLens\Extraction\Exception\ImagePreprocessingException;
+use ReceiptLens\Extraction\ExtractorFactory;
+use ReceiptLens\Ollama\Exception\OllamaException;
+use ReceiptLens\Ollama\Exception\OllamaInvalidResponseException;
+
+/** @var \ReceiptLens\Config\Settings $settings */
+$settings = require __DIR__ . '/../bootstrap.php';
+
+$usage = <<<TXT
+Uso: bin/extract [--raw] <file>
+
+Estrae i dati strutturati da un'immagine (JPEG, PNG, WebP, …) o da un PDF di ricevuta.
+
+  --raw      stampa anche la risposta grezza del modello (debug del prompt)
+  -h, --help mostra questo aiuto
+
+Il JSON risultante va su stdout; warning, tempi e risposta grezza su stderr.
+
+TXT;
+
+$args = array_slice($argv, 1);
+$raw = false;
+$file = null;
+foreach ($args as $arg) {
+    if ($arg === '--raw') {
+        $raw = true;
+    } elseif ($arg === '-h' || $arg === '--help') {
+        fwrite(STDOUT, $usage);
+        exit(0);
+    } elseif (str_starts_with($arg, '-')) {
+        fwrite(STDERR, "Opzione sconosciuta: $arg\n\n$usage");
+        exit(2);
+    } elseif ($file === null) {
+        $file = $arg;
+    } else {
+        fwrite(STDERR, "È ammesso un solo file\n\n$usage");
+        exit(2);
+    }
+}
+
+if ($file === null) {
+    fwrite(STDERR, $usage);
+    exit(2);
+}
+
+$start = hrtime(true);
+
+try {
+    $result = ExtractorFactory::ollama($settings)->extract($file);
+} catch (OllamaInvalidResponseException $e) {
+    fwrite(STDERR, 'Errore: ' . $e->getMessage() . PHP_EOL);
+    if ($raw && $e->rawResponse !== null) {
+        fwrite(STDERR, "--- risposta grezza ---\n" . $e->rawResponse . "\n");
+    }
+    exit(1);
+} catch (OllamaException | ImagePreprocessingException | RuntimeException $e) {
+    fwrite(STDERR, 'Errore: ' . $e->getMessage() . PHP_EOL);
+    exit(1);
+}
+
+$elapsedMs = intdiv(hrtime(true) - $start, 1_000_000);
+
+$flags = JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
+fwrite(STDOUT, json_encode($result->fieldsToArray(), $flags | JSON_THROW_ON_ERROR) . PHP_EOL);
+
+if ($raw) {
+    fwrite(STDERR, "\n--- risposta grezza del modello ---\n" . ($result->metadata?->rawResponse ?? '') . "\n");
+}
+
+fwrite(STDERR, "\n--- warning ---\n");
+fwrite(STDERR, $result->warnings === [] ? "(nessuno)\n" : '- ' . implode("\n- ", $result->warnings) . "\n");
+
+$meta = $result->metadata;
+fwrite(STDERR, sprintf(
+    "\nModello: %s | backend immagini: %s | immagine: %sx%s | preprocessing: %s ms | token: %s in / %s out\n",
+    $meta?->model ?? '?',
+    $meta?->details['image_backend'] ?? '?',
+    $meta?->details['image_width'] ?? '?',
+    $meta?->details['image_height'] ?? '?',
+    $meta?->details['preprocess_ms'] ?? '?',
+    $meta?->details['prompt_tokens'] ?? '?',
+    $meta?->details['output_tokens'] ?? '?',
+));
+fwrite(STDERR, sprintf("Tempo di elaborazione: %.2f s\n", $elapsedMs / 1000));

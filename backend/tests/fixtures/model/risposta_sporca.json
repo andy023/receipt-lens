@@ -1,0 +1,20 @@
+{
+  "vendor_name": "  N/D ",
+  "vendor_vat_number": "",
+  "vendor_tax_code": null,
+  "vendor_address": 42.5,
+  "document_type": "bolla",
+  "document_number": null,
+  "receipt_date": "31/02/2024",
+  "receipt_time": "25:61",
+  "currency": "EURO€",
+  "subtotal": "dodici",
+  "total": "12,3,4",
+  "vat_lines": {"rate": "22"},
+  "payment_method": "satispay",
+  "line_items": [
+    "riga non strutturata",
+    {"description": null, "quantity": null, "unit_price": null, "amount": null},
+    {"description": "PANE", "quantity": "uno", "unit_price": "abc", "amount": "2,50"}
+  ]
+}
